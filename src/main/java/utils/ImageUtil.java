@@ -13,8 +13,8 @@ import java.util.List;
 
 public class ImageUtil {
 	
-	/** Максимальный размер стороны изображения для обложки */
-	private static final int MAX_IMAGE_DIMENSION = 500;
+	/** Maximum image dimension for artworks */
+	private static final int MAX_IMAGE_DIMENSION = 720;
 	
 	private static final List<String> IMAGE_EXTENSIONS = Arrays.asList("jpg", "jpeg", "png");
 	
