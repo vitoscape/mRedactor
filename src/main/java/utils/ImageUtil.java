@@ -14,7 +14,7 @@ import java.util.List;
 public class ImageUtil {
 	
 	/** Maximum image dimension for artworks */
-	private static final int MAX_IMAGE_DIMENSION = 720;
+	private static final int MAX_IMAGE_DIMENSION = 1280;
 	
 	private static final List<String> IMAGE_EXTENSIONS = Arrays.asList("jpg", "jpeg", "png");
 	
