@@ -62,7 +62,7 @@ public class EditAudioService {
 			if (file.isFile()) {
 				try {
 					audioFile = AudioFileIO.read(file);
-					tag = audioFile.getTag();
+					tag = audioFile.getTag(); // TODO: Research to use getTagOrCreateAndSetDefault()
 				} catch (CannotReadException | IOException | TagException | ReadOnlyFileException | InvalidAudioFrameException e) {
 					continue;
 				}

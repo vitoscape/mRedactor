@@ -15,7 +15,6 @@ import static utils.TerminalUtil.inputDirectory;
 public class Main {
 	
 	public static void main(String args[]) throws TagException, CannotWriteException {
-		
 		Scanner terminalInput = new Scanner(System.in);
 		
 		LogManager.getLogManager().reset();
