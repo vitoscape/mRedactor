@@ -51,7 +51,6 @@ public class EditAudioService {
 	 * @throws CannotWriteException			if audiofile applying changes fails
 	 */
 	public void editAlbum() throws FieldDataInvalidException, CannotWriteException {
-		
 		Album album = fillAlbum();
 		Artwork albumCover = null;
 		
@@ -61,7 +60,6 @@ public class EditAudioService {
 		
 		for (File file : files) {
 			if (file.isFile()) {
-				
 				try {
 					audioFile = AudioFileIO.read(file);
 					tag = audioFile.getTag();
@@ -311,69 +309,6 @@ public class EditAudioService {
 	}
 	
 	/**
-	 * Remove track number from the title.
-	 * Some audiofile's tags contains track number in title field.
-	 *
-	 * @param tag the tag in the {@code TITLE} field of which the track number will be deleted
-	 */
-	private void deleteTrackNumberFromTitle(@NotNull Tag tag) {
-		
-		String title = tag.getFirst(FieldKey.TITLE);
-		
-		int firstSpaceIndex = title.indexOf(" ");
-		
-		if (firstSpaceIndex > 0) {
-			String subString = title.substring(0, firstSpaceIndex);
-			try {
-				if (Integer.parseInt(subString) == Integer.parseInt(tag.getFirst(FieldKey.TRACK))) {
-					tag.setField(FieldKey.TITLE, title.substring(firstSpaceIndex + 1));
-				}
-			} catch (NumberFormatException | FieldDataInvalidException _) {}
-		}
-	}
-	
-	/**
-	 * Delete forbidden filename characters from {@code fileName}
-	 *
-	 * @param fileName the name of the file from which the forbidden characters will be deleted
-	 */
-	private void deleteForbiddenCharacters(String fileName) {
-		
-		if (fileName.matches(".*[<>\"/\\\\|?*:].*")) {
-			fileName = fileName.replace("<", "");
-			fileName = fileName.replace(">", "");
-			fileName = fileName.replace("\"", "");
-			fileName = fileName.replace("/", "");
-			fileName = fileName.replace("\\", "");
-			fileName = fileName.replace("|", "");
-			fileName = fileName.replace("?", "");
-			fileName = fileName.replace("*", "");
-			fileName = fileName.replace(":", "");
-		}
-	}
-	
-	/**
-	 * Create new full path name for audiofile. Required for renaming.
-	 *
-	 * @param file				the file that will be used to get filename
-	 * @param artistToRename	artist is used to create filename following template {@code Artist - Title.extension}
-	 * @return new full path name
-	 */
-	@NotNull
-	private String makeNewPathName(@NotNull File file, String artistToRename) {
-		
-		String fileName = file.getName();
-		
-		int dotIndex = fileName.lastIndexOf('.');
-		String extension = (dotIndex == -1) ? "" : fileName.substring(dotIndex);
-		
-		Path dirPath = Paths.get(file.getPath()).getParent();
-		String newPathName = artistToRename + " - " + tag.getFirst(FieldKey.TITLE) + extension;
-		
-		return dirPath.resolve(newPathName).toString(); // TODO: Check this on Windows and Linux
-	}
-	
-	/**
 	 * Rename the {@code file}.
 	 *
 	 * @param file				file that will be renamed
@@ -390,4 +325,63 @@ public class EditAudioService {
 		}
 	}
 	
+	/**
+	 * Create new full path name for audiofile. Required for renaming.
+	 *
+	 * @param file				the file that will be used to get filename
+	 * @param artistToRename	artist is used to create filename following template {@code Artist - Title.extension}
+	 * @return new full path name
+	 */
+	@NotNull
+	private String makeNewPathName(@NotNull File file, String artistToRename) {
+		String fileName = file.getName();
+		
+		int dotIndex = fileName.lastIndexOf('.');
+		String extension = (dotIndex == -1) ? "" : fileName.substring(dotIndex);
+		Path dirPath = Paths.get(file.getPath()).getParent();
+		
+		String newPathName = artistToRename + " - " + tag.getFirst(FieldKey.TITLE) + extension;
+		newPathName = deleteForbiddenCharacters(newPathName);
+		
+		return dirPath.resolve(newPathName).toString(); // TODO: Check this on Windows and Linux
+	}
+	
+	/**
+	 * Delete forbidden filename characters from {@code fileName}
+	 *
+	 * @param fileName the name of the file from which the forbidden characters will be deleted
+	 */
+	private String deleteForbiddenCharacters(String fileName) {
+		if (fileName.matches(".*[<>\"/\\\\|?*:].*")) {
+			fileName = fileName.replace("<", "");
+			fileName = fileName.replace(">", "");
+			fileName = fileName.replace("\"", "");
+			fileName = fileName.replace("/", "");
+			fileName = fileName.replace("\\", "");
+			fileName = fileName.replace("|", "");
+			fileName = fileName.replace("?", "");
+			fileName = fileName.replace("*", "");
+			fileName = fileName.replace(":", "");
+		}
+		return fileName;
+	}
+	
+	/**
+	 * Remove track number from the title.
+	 * Some audiofile's tags contains track number in title field.
+	 *
+	 * @param tag the tag in the {@code TITLE} field of which the track number will be deleted
+	 */
+	private void deleteTrackNumberFromTitle(@NotNull Tag tag) {
+		String title = tag.getFirst(FieldKey.TITLE);
+		int firstSpaceIndex = title.indexOf(" ");
+		if (firstSpaceIndex > 0) {
+			String subString = title.substring(0, firstSpaceIndex);
+			try {
+				if (Integer.parseInt(subString) == Integer.parseInt(tag.getFirst(FieldKey.TRACK))) {
+					tag.setField(FieldKey.TITLE, title.substring(firstSpaceIndex + 1));
+				}
+			} catch (NumberFormatException | FieldDataInvalidException _) {}
+		}
+	}
 }
