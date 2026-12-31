@@ -370,7 +370,7 @@ public class EditAudioService {
 		Path dirPath = Paths.get(file.getPath()).getParent();
 		String newPathName = artistToRename + " - " + tag.getFirst(FieldKey.TITLE) + extension;
 		
-		return dirPath + "\\" + newPathName;
+		return dirPath.resolve(newPathName).toString(); // TODO: Check this on Windows and Linux
 	}
 	
 	/**
