@@ -13,7 +13,6 @@ import static utils.TerminalUtil.clearTerminal;
 import static utils.TerminalUtil.inputDirectory;
 
 public class Main {
-	
 	public static void main(String args[]) throws TagException, CannotWriteException {
 		Scanner terminalInput = new Scanner(System.in);
 		

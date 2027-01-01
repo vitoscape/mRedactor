@@ -9,6 +9,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import java.io.File;
+import java.util.Set;
+import java.util.Vector;
 
 public class App extends Application {
 	@Override
@@ -27,13 +29,27 @@ public class App extends Application {
 			}
 		});
 		
+		var modeLabel = new Label("Mode:");
+		var modeEditAlbum = new RadioButton("Edit album");
+		var modeEditDirectory = new RadioButton("Edit files in directory");
+		var modeRemoveMultiplyTags = new RadioButton("Remove multiplied tags");
+		
+		var modeToggleGroup = new ToggleGroup();
+		modeEditAlbum.setToggleGroup(modeToggleGroup);
+		modeEditDirectory.setToggleGroup(modeToggleGroup);
+		modeRemoveMultiplyTags.setToggleGroup(modeToggleGroup);
+		
 		var name = new TableColumn<File, String>("File");
 		name.setCellValueFactory(c ->
 				new SimpleStringProperty(c.getValue().getName()));
 		name.setPrefWidth(500.0);
 		files.getColumns().add(name);
 		
-		stage.setScene(new Scene(new BorderPane(files, new ToolBar(open), null, null, null), 900, 600));
+		stage.setScene(new Scene(new BorderPane(
+				files,
+				new ToolBar(open, modeLabel, modeEditAlbum, modeEditDirectory, modeRemoveMultiplyTags),
+				null, null, null),
+				900, 600));
 		stage.setTitle("mRedactor");
 		stage.show();
 	}
